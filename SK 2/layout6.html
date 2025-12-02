@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5a2e50;
+            --secondary-color: #6a0572;
+            --text-color-light: #f0f0f0;
+            --text-color-dark: #333;
+            --input-border-color: #ccc;
+            --button-bg-color: #6a0572;
+            --button-hover-color: #8c0692;
+            --footer-bg-color: #2c2c2c;
+            --header-bg-color: #3b2135;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: var(--text-color-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+         /* Header */
+        header {
+            background-color: purple;
+            color:white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo img {
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+            padding:20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-pink);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            padding: 5px 0;
+            width: 150px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+        .profile-icon-container {
+            padding:10px;
+        }
+        .fa-user {
+            color:rgb(192, 182, 182);
+            font-size:25px;
+        }
+        .container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            background-color: #f4f4f4;
+        }
+
+        .content-wrapper {
+            display: flex;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .client-details-section {
+            flex: 2;
+            padding: 40px;
+            border-right: 1px solid #eee;
+        }
+
+        .client-details-section .back-link {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .client-details-section .back-link i {
+            margin-right: 8px;
+        }
+
+        .client-details-section h2 {
+            margin-top: 0;
+            color: var(--text-color-dark);
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+
+        .client-details-section .info-text {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .client-details-section .info-text a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid var(--input-border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        .form-group select {
+            width: 100%;
+        }
+
+        .phone-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-input select {
+            width: 90px;
+            margin-right: 10px;
+            padding: 10px;
+            border: 1px solid var(--input-border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95em;
+        }
+
+        .phone-input input {
+            flex-grow: 1;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .booking-details-section {
+            flex: 1;
+            padding: 40px;
+            background-color: #fafafa;
+        }
+
+        .booking-details-section h3 {
+            margin-top: 0;
+            color: var(--text-color-dark);
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .booking-details-section .detail-item {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .booking-details-section .detail-item strong {
+            display: block;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .booking-details-section .detail-item span {
+            color: var(--text-color-dark);
+        }
+
+        .payment-details {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .payment-details p {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .booking-details-section .agreement-text {
+            font-size: 0.85em;
+            color: #777;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .book-now-button {
+            background-color: var(--button-bg-color);
+            color: var(--text-color-light);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .book-now-button:hover {
+            background-color: var(--button-hover-color);
+        }
+
+        .footer {
+              background-color: purple;
+            color: var(--text-color-light);
+            padding: 30px 40px;
+            font-size: 0.9em;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer .footer-section {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer .footer-section h4 {
+            color: #d1b1d1;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .footer .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer .footer-section ul li a {
+            color: var(--text-color-light);
+            text-decoration: none;
+        }
+
+        .footer .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer .contact-info p {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer .contact-info i {
+            margin-right: 10px;
+            color: #d1b1d1;
+        }
+
+        .footer .copyright-social {
+            width: 100%;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer .social-icons a {
+            color: var(--text-color-light);
+            font-size: 1.3em;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .footer .social-icons a:hover {
+            color: #d1b1d1;
+        }
+
+        @media (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .client-details-section {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            .header nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .header nav ul li {
+                margin: 0 15px 10px;
+            }
+
+            .header .search-bar {
+                margin-top: 15px;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer .footer-section {
+                margin-bottom: 30px;
+            }
+
+            .footer .footer-section ul {
+                text-align: center;
+            }
+
+            .footer .copyright-social {
+                flex-direction: column;
+            }
+
+            .footer .social-icons {
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .client-details-section, .booking-details-section {
+                padding: 25px;
+            }
+            .header .logo {
+                font-size: 1.2em;
+            }
+            .header .search-bar input {
+                padding: 6px 10px;
+            }
+            .header .search-bar button {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+     <header>
+        <div class="logo">
+            <img src="beauty.jpg" alt="#" height="50px">
+            
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+            
+            </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button type="submit">🔍</button>
+        </div>
+        <div class="profile-icon-container">
+        <a href="layout3.html"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <section class="client-details-section">
+                <a href="layout5.html" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+                <h2>Client Details</h2>
+                <div class="info-text">
+                    Tell Us A Bit About Yourself
+                    <p>Already Have An Account? <a href="#">Log In</a> For Faster Booking.</p>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="phone-input">
+                            <select id="country-code" name="country-code">
+                                <option value="+91">+91</option>
+                                <option value="+1">+1</option>
+                                <option value="+44">+44</option>
+                            </select>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="street">Street *</label>
+                        <input type="text" id="street" name="street" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apt">Apt. / Floor No.</label>
+                        <input type="text" id="apt" name="apt">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Add Your Message</label>
+                        <textarea id="message" name="message"></textarea>
+                    </div>
+                </form>
+            </section>
+
+            <section class="booking-details-section">
+                <h3>Booking Details</h3>
+                <div class="detail-item">
+                    <strong>Bridal Makeup Luxury Package</strong>
+                    <span>Rs 25000 Negotiable</span>
+                </div>
+                <div class="detail-item">
+                    <strong>12 May 2025 At 2:30 AM</strong>
+                    <span>Client's Place</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Admin</strong>
+                    <span>8 Hr</span>
+                </div>
+
+                <div class="payment-details">
+                    <h3>Payment Details</h3>
+                    <div class="detail-item">
+                        <span>Rs 25000 Negotiable</span>
+                    </div>
+                    <p class="agreement-text">By Completing Your Booking, You Agree To Receive Related SMS Notifications.</p>
+                    <button type="button" class="book-now-button">Book Now</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-section quick-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section services-links">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#">Mission</a></li>
+                <li><a href="#">Integrations</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Industries</a></li>
+            </ul>
+        </div>
+        <div class="footer-section other-links">
+            <h4>Other Links</h4>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cancellation and Refund</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact-info">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> B-2-688/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+            <p><i class="fas fa-phone-alt"></i> +91-869-011-0011</p>
+            <p><i class="fas fa-envelope"></i> bookingmyna@gmail.com</p>
+        </div>
+        <div class="copyright-social">
+            <p>&copy; 2008-2025 Makeover booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

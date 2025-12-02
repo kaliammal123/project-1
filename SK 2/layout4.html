@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Your Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #8A2BE2; /* A soft purple similar to the logo */
+            --dark-purple: #4B0082; /* Indigo, darker for accents */
+            --light-grey: #f0f0f0;
+            --medium-grey: #ccc;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #fff;
+            --disabled-button: #a0a0a0; /* Color for disabled button */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--light-grey);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+       .logo1 {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            flex-direction: row;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo1 img {
+            flex-direction: column;
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding: 30px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            max-width: 1200px;
+        }
+
+        /* --- Header Section --- */
+        header {
+             background-color: #3c0c32;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #bbb;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box {
+            background-color: #8c266a; /* Logo background color */
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            color: #8c266a;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            color: #bbb;
+        }
+
+        nav ul li a {
+            padding: 10px 15px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #8c266a;
+        }
+
+        .search-profile {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-profile input[type="search"] {
+            padding: 8px 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            width: 150px;
+        }
+
+        .search-profile button {
+            background-color: #fff;
+            border: none;
+            padding: 8px 10px;
+            cursor: pointer;
+            color: #555;
+        }
+        
+        .profile-icon {
+            padding: 8px 12px;
+            color: #8c266a;
+            border-left: 1px solid #ddd;
+        }
+        
+        /* Font Awesome icons simulation */
+        /* Since we can't link external CSS/JS, we use text or simple placeholders for icons */
+        .search-profile button::before { content: '🔍'; }
+        .profile-icon::before { content: '👤'; }
+
+  
+       
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 40px 5%;
+            background-color: #f9f9f9;
+        }
+
+        .schedule-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .schedule-container .back-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .schedule-container .back-link::before {
+            content: '←'; /* Unicode left arrow */
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        .schedule-container h2 {
+            text-align: center;
+            color: var(--dark-purple);
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .schedule-container p.subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .schedule-form {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 20px;
+            border-top: 1px solid var(--light-grey);
+            padding-top: 30px;
+        }
+
+        .schedule-form .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .schedule-form .column label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .schedule-form .column select,
+        .schedule-form .column input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--medium-grey);
+            border-radius: 5px;
+            font-size: 14px;
+            appearance: none; /* Remove default arrow for select */
+            background-color: var(--white);
+            cursor: pointer;
+        }
+
+        .schedule-form .availability {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 80px; /* Ensure consistent height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .schedule-form .availability p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .schedule-form .availability .no-availability {
+            font-weight: 600;
+            color: #E74C3C; /* Red for no availability */
+        }
+
+        .schedule-form button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .schedule-form .btn-primary {
+            background-color: var(--primary-purple);
+            color: var(--white);
+        }
+
+        .schedule-form .btn-primary:hover:not(:disabled) {
+            background-color: var(--dark-purple);
+        }
+
+        .schedule-form .btn-primary:disabled {
+            background-color: var(--disabled-button);
+            cursor: not-allowed;
+        }
+
+        .schedule-form .service-details-box {
+            background-color: #e8f0fe; /* Light blue background for service details */
+            padding: 20px;
+            border-radius: 5px;
+            min-height: 150px; /* Adjust height as needed */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .schedule-form .service-details-box p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .schedule-form .service-details-box .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin-top: 10px;
+        }
+         .footer {
+            background-color: #3c0c32;
+            color: var(--text-light);
+            padding: 40px 20px 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            gap: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #ffcc00; /* Highlighted color for titles */
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffcc00;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            font-size: 1rem;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .footer-social-icons {
+            margin-top: 15px;
+        }
+
+        .footer-social-icons a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social-icons a:hover {
+            color: #ffcc00;
+        }
+
+
+        /* Basic icon for profile and search - replace with actual icon fonts like Font Awesome in a real project */
+        .profile-icon::before { content: '👤'; }
+        .search-icon::before { content: '🔍'; }
+    </style>
+</head>
+<body>
+      <header>
+          <div class="logo1">
+            <img src="beauty.jpg" alt="#" height="50px">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+            
+                </ul>
+            </nav>
+
+            <div class="search-profile">
+                <input type="search" placeholder="Search">
+                <button aria-label="Search"></button>
+                <span class="profile-icon" aria-label="Profile"></span>
+            </div>
+        </div>
+      </header>
+   
+
+    <main class="main-content">
+        <div class="schedule-container">
+            <a href="layout2.html" class="back-link">Back</a>
+            <h2>Schedule Your Service</h2>
+            <p class="subtitle">Check Out Our Availability And Book The Date And Time That Works For You</p>
+
+            <div class="schedule-form">
+                <div class="column">
+                    <label for="date-time">Select A Date And Time</label>
+                    <input type="text" id="date-time" value="India Standard Time (IST)" readonly>
+                    <div class="availability">
+                        <p>Availability For Sunday 11 May</p>
+                        <p class="no-availability">No Availability</p>
+                    </div>
+                    <a href="layout5.html" class="btn-primary">Check Next Availability</button></a>
+                </div>
+
+                <div class="column">
+                    <label>Service Details</label>
+                    <div class="service-details-box">
+                        <p>Bridal Makeup Luxury Package</p>
+                        <p class="price">Rs 25000 Negotiable</p>
+                        <button class="btn-primary" disabled>Request To Book</button> </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section quick-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section services">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Mission</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Industries</a></li>
+                </ul>
+            </div>
+            <div class="footer-section other-links">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation and Refund</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><i class="fas fa-phone-alt"></i> +91-869-011-0011</p>
+                <p><i class="fas fa-envelope"></i> bookingmyna@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2008–2025 Makeover booking service. All Rights Reserved</p>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>

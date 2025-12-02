@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-bg: #906090; /* Adjusted to a lighter purple */
+            --secondary-bg: #6a406a; /* Darker purple for footer */
+            --text-light: #fff;
+            --text-dark: #333;
+            --input-border: #ccc;
+            --button-primary: #8a70d8;
+            --button-hover: #735fc2;
+            --google-blue: #4285f4;
+            --facebook-blue: #1877f2;
+            --light-purple-bg: #d8c3d8; /* Light purple for the main content area */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: var(--light-purple-bg); /* Use light purple for main body */
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+         .logo1 {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            flex-direction: row;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo1 img {
+            flex-direction: column;
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding: 30px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            max-width: 1200px;
+        }
+
+        /* --- Header Section --- */
+        header {
+             background-color: #3c0c32;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #bbb;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box {
+            background-color: #8c266a; /* Logo background color */
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            color: #8c266a;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            color: #bbb;
+        }
+
+        nav ul li a {
+            padding: 10px 15px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #8c266a;
+        }
+
+        .search-profile {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-profile input[type="search"] {
+            padding: 8px 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            width: 150px;
+        }
+
+        .search-profile button {
+            background-color: #fff;
+            border: none;
+            padding: 8px 10px;
+            cursor: pointer;
+            color: #555;
+        }
+        
+        .profile-icon {
+            padding: 8px 12px;
+            color: #8c266a;
+            border-left: 1px solid #ddd;
+        }
+        
+        /* Font Awesome icons simulation */
+        /* Since we can't link external CSS/JS, we use text or simple placeholders for icons */
+        .search-profile button::before { content: '🔍'; }
+        .profile-icon::before { content: '👤'; }
+
+
+
+        
+
+      
+      
+
+        /* Sign Up Form */
+        .signup-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background-color: var(--light-purple-bg);
+        }
+
+        .signup-box {
+            background-color: #fff;
+            padding: 40px 50px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .signup-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .already-member {
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .already-member a {
+            color: var(--button-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .already-member a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 5px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input[type="email"]:focus,
+        .form-group input[type="password"]:focus {
+            border-color: var(--button-primary);
+        }
+
+        .captcha {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--input-border);
+            padding: 12px 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            margin-bottom: 30px;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .captcha:hover {
+            border-color: var(--button-primary);
+            background-color: #f0f0f0;
+        }
+
+        .captcha input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--input-border);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            background-color: #fff;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .captcha input[type="checkbox"]:checked {
+            border-color: var(--button-primary);
+            background-color: var(--button-primary);
+        }
+
+        .captcha input[type="checkbox"]:checked::after {
+            content: '\2713'; /* Checkmark character */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .captcha label {
+            font-size: 1rem;
+            color: #555;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .signup-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--button-primary);
+            color: var(--text-light);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-bottom: 30px;
+        }
+
+        .signup-button:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .or-divider:not(:empty)::before {
+            margin-right: .25em;
+        }
+
+        .or-divider:not(:empty)::after {
+            margin-left: .25em;
+        }
+
+        .social-signup {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icon.google {
+            background-color: var(--google-blue);
+        }
+
+        .social-icon.facebook {
+            background-color: var(--facebook-blue);
+        }
+
+
+        /* Footer */
+        .footer {
+            background-color: #3c0c32;
+            color: var(--text-light);
+            padding: 40px 20px 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            gap: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #ffcc00; /* Highlighted color for titles */
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffcc00;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            font-size: 1rem;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .footer-social-icons {
+            margin-top: 15px;
+        }
+
+        .footer-social-icons a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social-icons a:hover {
+            color: #ffcc00;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+                gap: 20px;
+            }
+
+            .search-profile {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-box input {
+                width: 180px;
+            }
+
+            .signup-box {
+                padding: 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .footer-section {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .contact-info p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo span {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .signup-box {
+                padding: 20px;
+            }
+
+            .signup-box h2 {
+                font-size: 2rem;
+            }
+
+            .social-signup {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+      <header>
+          <div class="logo1">
+            <img src="beauty.jpg" alt="#" height="50px">
+            <nav>
+                <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+            
+                </ul>
+            </nav>
+
+            <div class="search-profile">
+                <input type="search" placeholder="Search">
+                <button aria-label="Search"></button>
+                <span class="profile-icon" aria-label="Profile"></span>
+            </div>
+        </div>
+      </header>
+    
+
+    <main class="signup-container">
+        <div class="signup-box">
+            <h2>Sign Up</h2>
+            <p class="already-member">Already A Member? <a href="#">Log In</a></p>
+
+            <form>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="captcha">
+                    <input type="checkbox" id="robot-checkbox">
+                    <label for="robot-checkbox">I'm not a robot</label>
+                </div>
+
+                <button type="submit" class="signup-button">Sign Up</button>
+            </form>
+
+            <div class="or-divider">or sign up with</div>
+
+            <div class="social-signup">
+                <a href="#" class="social-icon google"><i class="fab fa-google"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section quick-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section services">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Mission</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Industries</a></li>
+                </ul>
+            </div>
+            <div class="footer-section other-links">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation and Refund</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><i class="fas fa-phone-alt"></i> +91-869-011-0011</p>
+                <p><i class="fas fa-envelope"></i> bookingmyna@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2008–2025 Makeover booking service. All Rights Reserved</p>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
