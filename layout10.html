@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-purple: #5c1b52;
+            --light-text: #ddd;
+            --dark-text: #333;
+            --white: #fff;
+            --gold-accent: #d4af37; /* A subtle gold for accents if needed */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--dark-text);
+            background-color: var(--white);
+        }
+         /* Header */
+        header {
+             background-color: #310034; /* Dark purple from image */
+            color: #f0f0f0;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo img {
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+            padding:20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-pink);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            padding: 5px 0;
+            width: 150px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+        .profile-icon-container {
+            padding:10px;
+        }
+        .fa-user {
+            color:rgb(192, 182, 182);
+            font-size:25px;
+        }
+
+
+        /* Main content grid */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 45px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .gallery-item {
+            width: 100%;
+            padding-top: 100%; /* Creates a square aspect ratio */
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+          footer {
+            background-color: #310034; /* Dark purple from image */
+            color: #f0f0f0;
+            padding: 60px 0 20px 0;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #f0f0f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #a4e0f5; /* Light blue for hover */
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info p i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .contact-info a {
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            /* flex-direction: column; */
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #f0f0f0;
+            font-size: 18px;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #a4e0f5;
+        }
+
+
+      
+
+        .copyright {
+            background-color: var(--primary-purple);
+            color: var(--light-text);
+            text-align: center;
+            padding: 15px;
+            font-size: 0.8em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Font Awesome icons (replace with actual CDN link if deploying) */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .header {
+                padding: 10px 20px;
+            }
+            .nav-menu {
+                justify-content: center;
+                margin-top: 10px;
+                width: 100%;
+            }
+            .nav-menu li {
+                margin: 0 10px;
+            }
+            .search-profile {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .search-box {
+                margin-right: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8em;
+            }
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-menu li {
+                margin: 5px 0;
+            }
+            .gallery-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                padding: 10px;
+            }
+            .footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-section {
+                padding: 10px 0;
+            }
+            .footer-section .contact-info div {
+                justify-content: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+            .header {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .search-profile {
+                flex-direction: column;
+            }
+            .search-box {
+                margin: 10px 0;
+                width: 80%;
+            }
+            .search-box input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .profile-icon {
+                margin-top: 10px;
+            }
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+      <header>
+        <div class="logo">
+            <img src="beauty.jpg" alt="#" height="50px">
+            
+        </div>
+        <nav>
+            <ul>
+                 <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+            
+            </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button type="submit">🔍</button>
+        </div>
+        <div class="profile-icon-container">
+        <a href="layout3.html"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        <div class="gallery-item"><img src="girl3.jpg" alt="Beauty Image 1"></div>
+        <div class="gallery-item"><img src="girl5.jpg" alt="Beauty Image 2"></div>
+        <div class="gallery-item"><img src="moh.jpg" alt="Beauty Image 3"></div>
+        <div class="gallery-item"><img src="finger.jpg" alt="Beauty Image 4"></div>
+        <div class="gallery-item"><img src="green2.jpg" alt="Beauty Image 5"></div>
+        <div class="gallery-item"><img src="gil4.jpg" alt="Beauty Image 6"></div>
+        <div class="gallery-item"><img src="hair3.jpg" alt="Beauty Image 7"></div>
+        <div class="gallery-item"><img src="hair2.jpg" alt="Beauty Image 8"></div>
+        <div class="gallery-item"><img src="hair.jpg" alt="Beauty Image 9"></div>
+        <div class="gallery-item"><img src="black.jpg" alt="Beauty Image 10"></div>
+        <div class="gallery-item"><img src="colorful.jpg" alt="Beauty Image 11"></div>
+        <div class="gallery-item"><img src="golden.jpg" alt="Beauty Image 12"></div>
+        <div class="gallery-item"><img src="green.jpg" alt="Beauty Image 13"></div>
+        <div class="gallery-item"><img src="ora.jpg" alt="Beauty Image 14"></div>
+        <div class="gallery-item"><img src="yellow.jpg" alt="Beauty Image 15"></div>
+    </main>
+    <footer>
+         <div class="container footer-content">
+            <div class="footer-column quick-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column services-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Mission</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Industries</a></li>
+                </ul>
+            </div>
+            <div class="footer-column other-links">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation and Refund</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column contact-info">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 8-2-685/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                <p><i class="fas fa-phone-alt"></i> +91-869 011-0011</p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:bookingmyna@gmail.com">bookingmyna@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2008-2025 Makeover booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        
+    </footer>
+
+      <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingMyna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #333;
+        }
+           /* Header */
+        header {
+            background-color: purple;
+            color: var(--text-light);
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo img {
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+            padding:20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-pink);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            padding: 5px 0;
+            width: 150px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+        .profile-icon-container {
+            padding:10px;
+        }
+        .fa-user {
+            color:rgb(192, 182, 182);
+            font-size:25px;
+        }
+
+        
+
+        .quality-section {
+            display: flex;
+            align-items: center;
+            padding: 40px 10%;
+            justify-content: center;
+            gap: 50px;
+            background-color: #f9f9f9;
+            width
+            width:100%;
+        }
+
+        .quality-content {
+            flex: 1;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border-top: 5px solid #d4af37;
+            width:60%;
+        }
+
+        .quality-content h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .quality-content p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .quality-image {
+            flex: 1;
+            width:40%;
+        }
+
+        .quality-image img {
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .advisory-section {
+            /* text-align: center; */
+            padding: 80px 10%;
+            background-color: #fff;
+            margin-right: 40px;
+        }
+
+        .advisory-section h2 {
+            font-size: 2em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 50px;
+        }
+
+        .advisor-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin-left: 300px;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid #d4af37;
+        }
+
+        .card img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #d4af37;
+            
+        }
+
+        .advisor-card p {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .advisor-card .name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color:rgb(28, 164, 218);
+            margin-bottom: 5px;
+        }
+
+        .advisor-card .title {
+            font-size: 0.9em;
+            color:rgb(31, 175, 231);
+        }
+
+        .footer {
+            background-color:purple; /* Dark grey/black for footer */
+            color: #fff;
+            padding: 40px 10%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            font-size: 0.9em;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #d4af37;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact p i {
+            margin-right: 10px;
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            background-color:purple; /* Even darker for bottom */
+            color: #ccc;
+            text-align: center;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom .social-icons a {
+            background-color: purple;
+            color: #ccc;
+            font-size: 1.2em;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom .social-icons a:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .quality-section {
+                flex-direction: column;
+                padding: 30px 5%;
+                gap: 30px;
+            }
+            .quality-content, .quality-image {
+                max-width: 100%;
+            }
+            .footer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .navbar-links {
+                width: 100%;
+                text-align: center;
+                margin-top: 15px;
+            }
+            .navbar-links a {
+                margin: 0 15px;
+            }
+            .navbar-search {
+                order: 3;
+                width: 80%;
+                margin-top: 15px;
+            }
+            .navbar-profile {
+                order: 2;
+            }
+            .about-us-header {
+                font-size: 2em;
+                padding: 40px 15px;
+            }
+            .advisory-section {
+                padding: 60px 5%;
+            }
+            .footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-column h3 {
+                margin-top: 30px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            .footer-bottom .social-icons {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand img {
+                height: 30px;
+            }
+            .navbar-brand {
+                font-size: 1.2em;
+            }
+            .navbar-links a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+            .quality-content h2 {
+                font-size: 1.5em;
+            }
+            .quality-content p {
+                font-size: 0.85em;
+            }
+            .advisor-card img {
+                width: 120px;
+                height: 120px;
+            }
+            .advisor-card p {
+                font-size: 0.9em;
+            }
+            .footer-column h3 {
+                font-size: 1em;
+            }
+            .footer-bottom p {
+                font-size: 0.8em;
+            }
+            .footer-bottom .social-icons a {
+                font-size: 1em;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+        <div class="logo">
+            <img src="beauty.jpg" alt="#" height="50px">
+            
+        </div>
+        <nav>
+            <ul>
+                 <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+             </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button type="submit">🔍</button>
+        </div>
+        <div class="profile-icon-container">
+        <a href="layout3.html"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+    <h1 style="color:black; text-align: center;">ABOUT US</h1>
+
+
+      <section class="quality-section">
+        <div class="quality-content">
+            <h2>Quality Professionals All Your Makeup And Hairstyling Needs</h2>
+            <p>Get Reliable And Quality Service From Certified Professionals With Satisfaction Guaranteed!</p>
+            <p>At BookingMyna All Our Professionals Are Qualified, Trained And Certified. Our Professionals Are On-Boarded Only On A Thorough Evaluation Followed By A Quality Score Given By A Senior Advisory Panel Who Happen To Be The Best In The Industry. Not Only That, We Also Have Customer Protection Included, Where Customers Enjoy A Replacement Guarantee On A Replacement Request Raised At Least 48 Hours Before The Booked Event Day. Guaranteed Reversal Of Any Advance Payments Done By Client In An Event Of No Show From Any Booked Professional From BookingMyna.</p>
+            <p>Happy Customers And Professionals Are Our Motto.</p>
+        </div>
+        <div class="quality-image">
+            <img src="lay8img2.jpg" alt="Makeup Artist working">
+        </div>
+    </section>
+
+    <section class="advisory-section">
+        <div class="advisor-card">
+            <h2>Our Advisory Partners</h2>
+            <p>All Our Professionals Have Passed A Quality Score Set By One Of The Top Rated Academies In The Country, First Foundation PRO. Professionals Are Also Mentored On Quality Servicing Guidelines By First Foundation PRO.</p>
+           </div>
+           <div class="card">
+            <img src="lay8img1.jpg" alt="Sathyasree Sutari">
+            <p class="name" color="blue"><b>Sathyasree Sutari</b></p>
+            <p class="title">Course Director & Celebrity Makeup Artist</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-column quick-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column services">
+            <h3>Services</h3>
+            <ul>
+                <li><a href="#">Mission</a></li>
+                <li><a href="#">Integrations</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Industries</a></li>
+            </ul>
+        </div>
+        <div class="footer-column other-links">
+            <h3>Other Links</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cancellation and Refund</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div class="footer-column footer-contact">
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+            <p><i class="fas fa-phone"></i> +91-869-011-0011</p>
+            <p><i class="fas fa-envelope"></i> bookingmyna@gmail.com</p>
+        </div>
+    </footer>
+
+    <div class="footer-bottom">
+        <p>&copy; 2008-2025 Makeover booking service. All Rights Reserved</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+    </div>
+</body>
+</html>

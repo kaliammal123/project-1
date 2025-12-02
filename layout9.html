@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautify - Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3f0a38;
+            --secondary-color: #7b1d6d;
+            --text-color: #333;
+            --light-text-color: #fff;
+            --card-bg: #fff;
+            --footer-bg: #22051d;
+            --button-hover: #a13a8f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+                /* Header */
+        header {
+             background-color: var(--footer-bg);
+            color: white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .logo img {
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+            padding:20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-pink);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            padding: 5px 0;
+            width: 150px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+        .profile-icon-container {
+            padding:10px;
+        }
+        .fa-user {
+            color:rgb(192, 182, 182);
+            font-size:25px;
+        }
+
+
+
+       
+        /* Hero/Title Section */
+        .hero-section {
+            background-color:pink;
+            color: black;
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-book {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.3s ease;
+            border: none; /* Ensure no default button border */
+            cursor: pointer;
+        }
+
+        .btn-book:hover {
+            background-color: var(--button-hover);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            color: #ccc;
+            padding: 60px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            color: var(--light-text-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--light-text-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info p span {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--light-text-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            font-size: 1.3rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--light-text-color);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+       <header>
+        <div class="logo">
+            <img src="beauty.jpg" alt="#" height="50px">
+            
+        </div>
+        <nav>
+            <ul>
+                 <li><a href="#">Home</a></li>
+                <li><a href="layout9.html">Services</a></li>
+                <li><a href="layout10.html">Portfolio</a></li>
+                <li><a href="layout8.html">About Us</a></li>
+                <li><a href="layout7.html">Contact</a></li>
+               </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button type="submit">🔍</button>
+        </div>
+        <div class="profile-icon-container">
+        <a href="layout3.html"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+
+   
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>SERVICES</h1>
+        
+    
+
+        <section class="services">
+            <div class="container services-grid">
+                <div class="service-card">
+                    <img src="yellow.jpg" alt="Bridal Makeup">
+                    <div class="card-content">
+                        <h3>Bridal Makeup</h3>
+                        <p>An Exceptional Bridal Makeup, Hairdressing, Outfit, And Jewellery Make You Look Exquisitely For An Unforgettable Day At The Wedding.</p>
+                        <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="party.jpg" alt="Party Makeup">
+                    <div class="card-content">
+                        <h3>Party Makeup</h3>
+                        <p>Parties Play A Significant Role In Every Woman Life. Females Are Over The Moon And Put Many Plans To Get Ready Ideally.</p>
+                    
+                         <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="saree.jpg" alt="Saree Draping">
+                    <div class="card-content">
+                        <h3>Saree Draping</h3>
+                        <p>The Ethnic And Most Prevalent Traditional Wear For Any Indian Woman Every Single Indian-Born Woman Loves To Drape A Saree.</p>
+            
+                         <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="hair.jpg" alt="Hairstyling">
+                    <div class="card-content">
+                        <h3>Hairstyling</h3>
+                        <p>Holding Hands With A Professional Hairstylist Is Essential, Whether It's A Wedding, Party, Or Updated Looks. A Hairstylist Helps You.</p>
+                    
+                         <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="girl5.jpg" alt="Bridal Makeup Family Package">
+                    <div class="card-content">
+                        <h3>Bridal Makeup Family Package</h3>
+                        <p>A Wedding Is An Extraordinary Occasion And The Most Awaited Day For Any Individual's Life. Weddings Indeed Trigger.</p>
+                    
+                         <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="bulk.jpg" alt="Party Makeup Bulk Package">
+                    <div class="card-content">
+                        <h3>Party Makeup Bulk Package</h3>
+                        <p>Makeup Adds Beauty To Life And Is An Indispensable Part Of Women's Life. Women Have Been More Conscious About.</p>
+                        
+                         <a href="layout2.html" class="btn-book">BOOK NOW</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Mission</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Industries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Other Links</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation and Refund</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-info">
+                    <h4>Contact Info</h4>
+                    <p><span><i class="fas fa-map-marker-alt"></i></span>B-2-688/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                    <p><span><i class="fas fa-phone-alt"></i></span><a href="tel:+918690110011">+91-869-011-0011</a></p>
+                    <p><span><i class="fas fa-envelope"></i></span><a href="mailto:bookingmyna@gmail.com">bookingmyna@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2008-2025 Makeover booking service. All Rights Reserved</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
